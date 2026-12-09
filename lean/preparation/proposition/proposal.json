@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every finite simple undirected $K_4$-free flat graph $G$",
+      "id": "finite-simple-undirected-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is $K_4$-free if it has no clique of size four.",
+      "id": "four-clique-exclusion",
+      "lean_fragment": "G.CliqueFree 4 → teimooriFaalIsFlat G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is flat if each edge belongs to at most two triangles.",
+      "id": "edge-triangle-bound",
+      "lean_fragment": "∀ u v, G.Adj u v → (Finset.univ.filter fun w => G.Adj u w ∧ G.Adj v w).card ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite graph $G$, let $c_j(G)$ count cliques of size $j$, let $c_0(G)=1$ count the empty clique, and let $\\omega(G)$ be the largest clique size. Its clique polynomial is\n$$C(G,x)=\\sum_{j=0}^{\\omega(G)} c_j(G)x^j.$$",
+      "id": "clique-polynomial",
+      "lean_fragment": "∑ j ∈ Finset.range (Fintype.card V + 1), C ((G.cliqueFinset j).card : ℤ) * X ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the clique polynomial $C(G,x)$ of every finite simple undirected $K_4$-free flat graph $G$ have only real zeros? Theorem 3.3 asserts this, and Question 4.1 asks for an algorithmic proof.",
+      "id": "all-roots-real",
+      "lean_fragment": "∀ z : ℂ, aeval z (teimooriFaalFlatCliquePoly G) = 0 → z.im = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f654e99727ae821b5f533dffffcf67bcdce20079",
+  "reading": {
+    "en": {
+      "contribution": "The formalization counts cliques by cardinality and expresses real-rootedness as a condition on every complex zero.",
+      "credit": "Hossein Teimoori Faal states Theorem 3.3 and asks for an algorithmic proof in Question 4.1. The archive credits TrureTuring with a later formal disproof using two octahedral graphs that share one vertex.",
+      "motivation": "The question tests whether two local restrictions on complete subgraphs force real zeros for a graph’s clique polynomial.",
+      "statement": "Must the clique polynomial $C(G,x)$ of every finite simple undirected $K_4$-free flat graph $G$ have only real zeros? Theorem 3.3 asserts this, and Question 4.1 asks for an algorithmic proof.",
+      "title": "Real-rootedness of clique polynomials of K₄-free flat graphs (Teimoori Faal, Question 4.1)"
+    },
+    "zh": {
+      "contribution": "形式化按团的大小计数，并用每个复零点的虚部都为零来刻画团多项式的实根性。",
+      "credit": "Hossein Teimoori Faal 在定理 3.3 中断言实根性，并在问题 4.1 中询问算法式证明。档案把后来以两个八面体图共用一个顶点给出的形式化否证归于 TrureTuring。",
+      "motivation": "题目考察两项局部条件是否能控制团多项式的全部零点。这两项条件排除四顶点团，并限制每条边所在的三角形数。",
+      "statement": "任意有限简单无向图 $G$，如果它不含 $K_4$ 且是平坦图，其团多项式 $C(G,x)$ 的零点是否全为实数？定理 3.3 断言这一性质，问题 4.1 询问它的算法式证明。",
+      "title": "不含 K₄ 的平坦图的团多项式实根性（Teimoori Faal，问题 4.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200935-EBDE-TeimooriFaalFlatCliqueRootsTheorem33",
+  "review_scope": {
+    "boundary_cases": "Empty and disconnected graphs are allowed. The empty clique contributes one. An edge may lie in zero, one or two triangles.",
+    "correspondence": {
+      "conclusion": "Every complex zero of the clique polynomial has imaginary part zero, expressing the claim that all its zeros are clique roots in the paper’s terminology.",
+      "correspondence": "CliqueFree 4 excludes four-vertex cliques, common-neighbor counting implements flatness, and counting finite cliques produces the coefficients of the paper’s polynomial.",
+      "definitions": "Equations (1) and (2) define the ordinary clique polynomial with the empty clique. Definition 2.2 defines flatness by the per-edge triangle bound.",
+      "hypotheses": "Graphs are finite, simple and undirected, contain no clique of size four, and have at most two triangles containing each edge.",
+      "reviewer": "site-review-b8KK2yIMfE4irXkHjYft9iMqd4gYWKz0QIBRUDxCQtw",
+      "scope": "This reviews the universal assertion addressed by Question 4.1. The frozen claim has no extra connectedness, isolated-edge or prescribed-root conditions.",
+      "source_statement": "Question 4.1 on page 6 asks for an algorithmic proof of Theorem 3.3 on page 5. The frozen proposition is the universal assertion of that theorem."
+    },
+    "dependencies": "The target uses Mathlib clique finsets, integer polynomials and complex evaluation. Its mathematical statement is independent of the later TrureTuring refutation.",
+    "domains": "Finite simple undirected graphs are represented by SimpleGraph on a finite vertex type. Roots are tested over the complex numbers.",
+    "nonvacuity": "The graph consisting of one edge satisfies both graph conditions. Its clique polynomial has the real zero minus one, so the root clause has content on an admissible graph.",
+    "preparer": "site-publication-f654e99727ae821b5f533dffffcf67bcdce20079",
+    "reviewer": "site-review-b8KK2yIMfE4irXkHjYft9iMqd4gYWKz0QIBRUDxCQtw",
+    "source_sha256": "cbe688002648875efc80cc048baa551f86db154278361a93e04a78daef14028d",
+    "target_digest": "3890047c557c82584cc84caaf8630729882c720207c5d03511033b4c61059483"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hossein Teimoori Faal"
+    ],
+    "locator": "§4, Question 4.1, printed p. 6, “Can we give an algorithmic proof of Theorem 3.3?” The underlying assertion is Theorem 3.3 in §3, printed p. 5.",
+    "path": "README.md",
+    "prior_credit": "Hossein Teimoori Faal states the universal real-rootedness assertion as Theorem 3.3 and asks for an algorithmic proof in Question 4.1. TrureTuring refutes the assertion with a connected graph formed by identifying one vertex of two octahedral graphs. This rules out the requested proof as stated.",
+    "revision": "f654e99727ae821b5f533dffffcf67bcdce20079",
+    "sha256": "cbe688002648875efc80cc048baa551f86db154278361a93e04a78daef14028d"
+  },
+  "source_digest": "cbe688002648875efc80cc048baa551f86db154278361a93e04a78daef14028d",
+  "sources": {
+    "README.md": {
+      "sha256": "cbe688002648875efc80cc048baa551f86db154278361a93e04a78daef14028d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Analysis.Complex.Polynomial.Basic\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- The clique-counting polynomial from equation (1), including the empty clique. -/\nnoncomputable def teimooriFaalFlatCliquePoly {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : ℤ[X] :=\n  ∑ j ∈ Finset.range (Fintype.card V + 1), C ((G.cliqueFinset j).card : ℤ) * X ^ j\n\n/-- Each edge is in at most two triangles, as in Definition 2.2. -/\ndef teimooriFaalIsFlat {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  ∀ u v, G.Adj u v → (Finset.univ.filter fun w => G.Adj u w ∧ G.Adj v w).card ≤ 2\n\n/-- The universal real-rootedness assertion underlying Question 4.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.CliqueFree 4 → teimooriFaalIsFlat G →\n      ∀ z : ℂ, aeval z (teimooriFaalFlatCliquePoly G) = 0 → z.im = 0\n",
+    "state": "preparing",
+    "target_digest": "3890047c557c82584cc84caaf8630729882c720207c5d03511033b4c61059483"
+  },
+  "target_id": "proposition"
+}
