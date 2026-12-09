@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200935-EBDE-TeimooriFaalFlatCliqueRootsTheorem33",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Must the clique polynomial $C(G,x)$ of every finite simple undirected $K_4$-free flat graph $G$ have only real zeros? Theorem 3.3 asserts this, and Question 4.1 asks for an algorithmic proof.",
+          "title": "Real-rootedness of clique polynomials of K₄-free flat graphs (Teimoori Faal, Question 4.1)",
+          "value": "The question asks whether excluding four-vertex cliques and bounding the number of triangles through each edge force all zeros of the clique polynomial to be real."
+        },
+        "zh": {
+          "statement": "任意有限简单无向图 $G$，如果它不含 $K_4$ 且是平坦图，其团多项式 $C(G,x)$ 的零点是否全为实数？定理 3.3 断言这一性质，问题 4.1 询问它的算法式证明。",
+          "title": "不含 K₄ 的平坦图的团多项式实根性（Teimoori Faal，问题 4.1）",
+          "value": "此题考察，排除 4 顶点团并限制通过每条边的三角形个数，是否足以保证团多项式的全部零点为实数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hossein Teimoori Faal"
+        ],
+        "locator": "§4, Question 4.1, printed p. 6, “Can we give an algorithmic proof of Theorem 3.3?” The underlying assertion is Theorem 3.3 in §3, printed p. 5.",
+        "path": "README.md",
+        "prior_credit": "Hossein Teimoori Faal states the universal real-rootedness assertion as Theorem 3.3 and asks for an algorithmic proof in Question 4.1. TrureTuring refutes the assertion with a connected graph formed by identifying one vertex of two octahedral graphs. This rules out the requested proof as stated.",
+        "revision": "f654e99727ae821b5f533dffffcf67bcdce20079",
+        "sha256": "cbe688002648875efc80cc048baa551f86db154278361a93e04a78daef14028d"
+      },
+      "state": "preparing",
+      "target_digest": "3890047c557c82584cc84caaf8630729882c720207c5d03511033b4c61059483"
+    }
+  }
 }
