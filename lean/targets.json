@@ -24,6 +24,30 @@
           "value": "此题考察，排除 4 顶点团并限制通过每条边的三角形个数，是否足以保证团多项式的全部零点为实数。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty and disconnected graphs are allowed. The empty clique contributes one. An edge may lie in zero, one or two triangles.",
+        "correspondence": {
+          "conclusion": "Every complex zero of the clique polynomial has imaginary part zero, expressing the claim that all its zeros are clique roots in the paper’s terminology.",
+          "correspondence": "CliqueFree 4 excludes four-vertex cliques, common-neighbor counting implements flatness, and counting finite cliques produces the coefficients of the paper’s polynomial.",
+          "definitions": "Equations (1) and (2) define the ordinary clique polynomial with the empty clique. Definition 2.2 defines flatness by the per-edge triangle bound.",
+          "hypotheses": "Graphs are finite, simple and undirected, contain no clique of size four, and have at most two triangles containing each edge.",
+          "reviewer": "site-review-b8KK2yIMfE4irXkHjYft9iMqd4gYWKz0QIBRUDxCQtw",
+          "scope": "This reviews the universal assertion addressed by Question 4.1. The frozen claim has no extra connectedness, isolated-edge or prescribed-root conditions.",
+          "source_statement": "Question 4.1 on page 6 asks for an algorithmic proof of Theorem 3.3 on page 5. The frozen proposition is the universal assertion of that theorem."
+        },
+        "dependencies": "The target uses Mathlib clique finsets, integer polynomials and complex evaluation. Its mathematical statement is independent of the later TrureTuring refutation.",
+        "domains": "Finite simple undirected graphs are represented by SimpleGraph on a finite vertex type. Roots are tested over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "aee4e78d690d36eacec62d3d009c301e5a9124001a9a400363253b59e04117a3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97f55bf1125b0547200f5bfa3711cd23ca3462c93d2fa3603696239398dd6239"
+        },
+        "nonvacuity": "The graph consisting of one edge satisfies both graph conditions. Its clique polynomial has the real zero minus one, so the root clause has content on an admissible graph.",
+        "preparer": "site-publication-f654e99727ae821b5f533dffffcf67bcdce20079",
+        "reviewer": "site-review-b8KK2yIMfE4irXkHjYft9iMqd4gYWKz0QIBRUDxCQtw",
+        "source_sha256": "cbe688002648875efc80cc048baa551f86db154278361a93e04a78daef14028d",
+        "target_digest": "3890047c557c82584cc84caaf8630729882c720207c5d03511033b4c61059483"
+      },
       "source": {
         "authors": [
           "Hossein Teimoori Faal"
@@ -34,7 +58,7 @@
         "revision": "f654e99727ae821b5f533dffffcf67bcdce20079",
         "sha256": "cbe688002648875efc80cc048baa551f86db154278361a93e04a78daef14028d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3890047c557c82584cc84caaf8630729882c720207c5d03511033b4c61059483"
     }
   }
