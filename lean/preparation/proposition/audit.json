@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty vertex types, isolated vertices and disconnected graphs are allowed. The statement of Theorem 3.3 imposes no connectedness condition.",
+      "clause": "finite-simple-undirected-domain",
+      "conclusion": "Each graph satisfying the stated conditions must have only real zeros of its own ordinary clique polynomial.",
+      "definitions": "Fintype makes the vertex set finite. SimpleGraph has a symmetric irreflexive adjacency relation, giving an undirected simple graph.",
+      "dependencies": "This domain uses Fintype, DecidableEq and SimpleGraph. It follows the convention in the opening paragraph of section 1.",
+      "hypotheses": "The two decidability instances support finite counting and can be supplied for every finite graph by classical decidability.",
+      "nonvacuity": "A graph on two vertices with a single edge satisfies the two graph conditions and is in the quantified domain.",
+      "quantifiers": "The vertex type and each graph on it are universally quantified. Every finite simple undirected graph has a finite vertex presentation of this kind.",
+      "scope_and_credit": "Hossein Teimoori Faal states the graph convention on page 1 and makes the universal assertion in Theorem 3.3 on page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs with fewer than four vertices automatically meet this hypothesis. Any larger clique contains a four-vertex clique.",
+      "clause": "four-clique-exclusion",
+      "conclusion": "The real-root assertion is required on the four-clique-free flat graphs described in Theorem 3.3.",
+      "definitions": "A clique is a complete subgraph in section 1. Mathlib CliqueFree 4 excludes complete subgraphs with four vertices.",
+      "dependencies": "Mathlib.Combinatorics.SimpleGraph.Clique provides the finite clique language used to express the prohibition.",
+      "hypotheses": "Four-clique freedom and flatness are separate antecedents that both apply before testing any root.",
+      "nonvacuity": "A triangle is four-clique-free and each of its edges lies in one triangle, so both graph hypotheses are simultaneously attainable.",
+      "quantifiers": "For every graph under consideration, four-clique freedom excludes every four-element vertex set whose vertices are pairwise adjacent.",
+      "scope_and_credit": "The four-vertex exclusion appears in Theorem 3.3. The five-vertex exclusion on page 6 belongs to other questions from the same paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edges lying in zero, one or two triangles satisfy the bound. An edgeless graph satisfies the universal edge condition vacuously.",
+      "clause": "edge-triangle-bound",
+      "conclusion": "The local triangle bound defines the flatness antecedent of the universally quantified real-root assertion.",
+      "definitions": "For adjacent endpoints, the common neighbors are in bijection with the triangles containing that edge. Irreflexivity excludes the endpoints.",
+      "dependencies": "Finite vertex enumeration and decidable adjacency give a finset whose cardinality counts all common neighbors.",
+      "hypotheses": "For each edge the cardinality must be at most two. Both endpoint orders count the same common neighbors in an undirected graph.",
+      "nonvacuity": "A triangle realizes the condition on a graph with edges. Each edge has exactly one common neighbor in that graph.",
+      "quantifiers": "The predicate examines all pairs of vertices. The bound is imposed exactly for pairs with an edge between them.",
+      "scope_and_credit": "Definition 2.2 on page 4 supplies this criterion. Theorem 3.3 uses it without an extra restriction on isolated edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique empty clique contributes one. In an empty graph the sum has only that term, giving the constant polynomial one.",
+      "clause": "clique-polynomial",
+      "conclusion": "The coefficients agree with equation (1). The terms past the largest clique have zero coefficients, so the two summation limits yield the same polynomial.",
+      "definitions": "The cardinality of cliqueFinset j is the number of j-vertex cliques. Polynomial.C inserts this integer coefficient in degree zero before multiplication by X to the j-th power.",
+      "dependencies": "Mathlib supplies cliqueFinset, finite sums and integer polynomials. The algebra map from integers to the complex numbers preserves the clique counts.",
+      "hypotheses": "Finiteness and the counting instances suffice to define the polynomial on every finite simple graph. The root claim then selects the flat four-clique-free graphs.",
+      "nonvacuity": "Every graph has constant coefficient one. A single-edge graph also has the terms from two singleton cliques and its one two-vertex clique.",
+      "quantifiers": "The coefficients are determined for every finite graph by counting cliques of each nonnegative size through the vertex count.",
+      "scope_and_credit": "The polynomial follows equation (1) and Definition 2.1 in the paper. The paper attributes Definition 2.1 to its reference [2].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant polynomial equal to one has no roots and satisfies this universal implication. Multiple zeros are allowed without a prescribed root or multiplicity.",
+      "clause": "all-roots-real",
+      "conclusion": "Every zero has imaginary part zero. The proposition is frozen in the assertion direction, allowing a counterexample with a nonreal zero to refute it.",
+      "definitions": "The paper calls a real zero a clique root. In Lean, aeval evaluates the integer polynomial over the complex numbers, where zero imaginary part characterizes real values.",
+      "dependencies": "Mathlib complex polynomial evaluation provides aeval and Complex.im. The mathematical correspondence uses the paper definition of clique root and the two frozen helpers.",
+      "hypotheses": "The graph assumptions precede this clause. The root condition is tested when evaluation at the specified complex number equals zero.",
+      "nonvacuity": "For a graph with one edge the clique polynomial has the real zero minus one. Thus the inner implication can have a true antecedent within the specified class.",
+      "quantifiers": "For each graph satisfying both antecedents, the inner quantifier ranges over every complex number and every zero of its clique polynomial.",
+      "scope_and_credit": "Faal states Theorem 3.3 and asks for an algorithmic proof in Question 4.1. The target captures the assertion that such a sound proof would need to establish. The later disproof is credited to TrureTuring in the supplied archive.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97f55bf1125b0547200f5bfa3711cd23ca3462c93d2fa3603696239398dd6239",
+  "repository": "lean4human/L4H-20261209-200935-EBDE-TeimooriFaalFlatCliqueRootsTheorem33",
+  "reviewer_operation": "site-review-b8KK2yIMfE4irXkHjYft9iMqd4gYWKz0QIBRUDxCQtw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen statement with the graph convention and equation (1) on page 1, Definition 2.1 and equation (2) on page 2, Definition 2.2 on page 4, Theorem 3.3 on page 5 and Question 4.1 on page 6 of arXiv:2112.09721v1. The five anchored clauses cover the full graph domain, its two hypotheses, the ordinary clique polynomial including its constant coefficient, and the universal real-root conclusion. The proposition is the assertion for which Question 4.1 requests an algorithmic proof.",
+  "source_digest": "cbe688002648875efc80cc048baa551f86db154278361a93e04a78daef14028d",
+  "target_id": "proposition"
+}
